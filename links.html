@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head><title>🔗 Links</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial;background:#0a0a0a;color:#00ff00;padding:20px}
+.container{max-width:800px;margin:0 auto}
+.header{display:flex;justify-content:space-between;border-bottom:1px solid #00ff00;padding-bottom:10px}
+a{color:#00ff00;text-decoration:none}
+.form{background:#1a1a1a;padding:25px;border-radius:12px;border:1px solid #00ff00;margin:20px 0}
+.form input,.form select{width:100%;padding:10px;margin:8px 0;background:#0a0a0a;color:#00ff00;border:1px solid #333;border-radius:6px}
+.btn{width:100%;padding:14px;background:#00ff00;color:#0a0a0a;border:none;border-radius:6px;font-weight:bold;cursor:pointer}
+.btn:hover{background:#ffcc00}
+.result{background:#1a1a1a;padding:20px;border-radius:10px;border:1px solid #333;margin:15px 0;display:none}
+.link-card{background:#1a1a1a;padding:12px;border-radius:8px;border:1px solid #333;margin:8px 0}
+.link-card .id{color:#00ff00}
+.link-card .short{color:#ffcc00}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header"><h1>🔗 Generate Links</h1><a href="/">← Back</a></div>
+<div class="form">
+<h3>🔧 New Link</h3>
+<input type="text" id="target" placeholder="Target name" value="target_01">
+<select id="type"><option value="android">Android</option><option value="ios">iOS</option><option value="windows">Windows</option></select>
+<button class="btn" onclick="generate()">🚀 Generate</button>
+</div>
+<div class="result" id="result"><h3>✅ Generated</h3><div id="primary" style="word-break:break-all"></div><div id="short" style="color:#ffcc00;word-break:break-all"></div></div>
+<div><h3>📋 Links</h3>{% if links %}{% for id,l in links.items() %}<div class="link-card"><span class="id">{{ id }}</span> - <span class="short">{{ l.short }}</span> - {{ l.visits or 0 }} visits</div>{% endfor %}{% else %}<div style="color:#444">No links</div>{% endif %}</div>
+</div>
+<script>
+function generate(){const t=document.getElementById('target').value||'target_01';const tp=document.getElementById('type').value;fetch('/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({target:t,type:tp})}).then(r=>r.json()).then(d=>{document.getElementById('result').style.display='block';document.getElementById('primary').textContent='🔗 '+d.primary_link;document.getElementById('short').textContent='📎 '+d.short_link;setTimeout(()=>location.reload(),1500)})}
+</script>
+</body>
+</html>

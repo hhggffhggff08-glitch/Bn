@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>⚡ Commands</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial;background:#0a0a0a;color:#00ff00;padding:20px}
+.container{max-width:1000px;margin:0 auto}
+.header{display:flex;justify-content:space-between;border-bottom:1px solid #00ff00;padding-bottom:10px}
+a{color:#00ff00;text-decoration:none}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{padding:10px;border:1px solid #333;text-align:left}
+th{background:#1a1a1a}
+.empty{color:#444;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header"><h1>⚡ Commands</h1><a href="/">← Back</a></div>
+<table><tr><th>Target</th><th>Command</th><th>Time</th></tr>{% set has=false %}{% for tid,cmds in commands.items() %}{% for c in cmds %}{% set has=true %}<tr><td style="color:#00ff00">{{ tid }}</td><td>{{ c.command }}</td><td>{{ c.time }}</td></tr>{% endfor %}{% endfor %}{% if not has %}<tr><td colspan="3" class="empty">No commands</td></tr>{% endif %}</table>
+</div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head><title>🔱 LØGHØST-Z</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial;background:#0a0a0a;color:#00ff00;min-height:100vh;display:flex;justify-content:center;align-items:center}
+.container{max-width:900px;padding:20px;width:100%}
+.header{text-align:center;margin-bottom:30px}
+.header h1{font-size:3em;text-shadow:0 0 30px rgba(0,255,0,0.5)}
+.header p{color:#888}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin:20px 0}
+.card{background:#1a1a1a;padding:25px 15px;border-radius:12px;border:1px solid #00ff00;text-align:center;text-decoration:none;color:#00ff00;transition:all 0.3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 0 40px rgba(0,255,0,0.2)}
+.card .icon{font-size:2.5em;display:block;margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:15px;background:#111;border-radius:12px;border:1px solid #333;margin:20px 0}
+.stat{text-align:center}
+.stat .num{font-size:1.8em;font-weight:bold}
+.stat .label{color:#888;font-size:0.8em}
+.footer{text-align:center;color:#444;font-size:0.8em;margin-top:20px}
+.dot{display:inline-block;width:10px;height:10px;background:#00ff00;border-radius:50%;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>🔱 LØGHØST-Z 💀</h1>
+<p>⚡ Elite Platform <span class="dot"></span> Active</p>
+</div>
+<div class="stats">
+<div class="stat"><div class="num">{{ targets_count }}</div><div class="label">🎯 Targets</div></div>
+<div class="stat"><div class="num">{{ links_count }}</div><div class="label">🔗 Links</div></div>
+<div class="stat"><div class="num">{{ commands_count }}</div><div class="label">⚡ Commands</div></div>
+<div class="stat"><div class="num">{{ visits_count }}</div><div class="label">📈 Visits</div></div>
+</div>
+<div class="grid">
+<a href="/dashboard" class="card"><span class="icon">📊</span>Dashboard</a>
+<a href="/upload" class="card"><span class="icon">📤</span>Upload</a>
+<a href="/links" class="card"><span class="icon">🔗</span>Links</a>
+<a href="/targets" class="card"><span class="icon">🎯</span>Targets</a>
+<a href="/commands" class="card"><span class="icon">⚡</span>Commands</a>
+<a href="/analytics" class="card"><span class="icon">📈</span>Analytics</a>
+<a href="/my_ip" class="card"><span class="icon">📡</span>My IP</a>
+</div>
+<div class="footer">🔱 v∞ | All systems operational</div>
+</div>
+<script>
+setInterval(()=>{fetch('/api/targets').then(r=>r.json()).then(d=>{
+document.querySelector('.stats .stat:first-child .num').textContent=d.count||0
+}).catch(()=>{})},3000)
+</script>
+</body>
+</html>

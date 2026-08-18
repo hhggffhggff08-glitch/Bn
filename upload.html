@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head><title>📤 Upload</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial;background:#0a0a0a;color:#00ff00;padding:20px}
+.container{max-width:800px;margin:0 auto}
+.header{display:flex;justify-content:space-between;border-bottom:1px solid #00ff00;padding-bottom:10px}
+a{color:#00ff00;text-decoration:none}
+.area{border:2px dashed #00ff00;border-radius:15px;padding:40px;text-align:center;margin:20px 0;background:#111}
+.area input{display:none}
+.area label{background:#00ff00;color:#0a0a0a;padding:12px 30px;border-radius:8px;cursor:pointer;display:inline-block;font-weight:bold}
+.area label:hover{background:#ffcc00}
+.list{background:#1a1a1a;border-radius:10px;border:1px solid #333;padding:15px;margin:10px 0}
+.file-item{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #222}
+.file-item:last-child{border-bottom:none}
+.empty{color:#444;text-align:center;padding:15px}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header"><h1>📤 Upload Files</h1><a href="/">← Back</a></div>
+<div class="area"><h2>📁 Upload</h2><br><label for="fileInput">📤 Choose File</label><input type="file" id="fileInput" multiple><div id="status" style="color:#888;margin-top:10px"></div></div>
+<div class="list"><h3>📂 Files ({{ files|length }})</h3>{% if files %}{% for f in files %}<div class="file-item"><span>{{ f.name }}</span><span>{{ (f.size/1024/1024)|round(2) }} MB</span><a href="/download/{{ f.name }}" style="color:#ffcc00;">Download</a></div>{% endfor %}{% else %}<div class="empty">No files</div>{% endif %}</div>
+</div>
+<script>
+document.getElementById('fileInput').onchange=function(e){
+const files=e.target.files;const status=document.getElementById('status');
+for(let f of files){const fd=new FormData();fd.append('file',f);const xhr=new XMLHttpRequest();xhr.open('POST','/upload',true);xhr.upload.onprogress=function(e){if(e.lengthComputable){status.textContent=`Uploading ${f.name}: ${Math.round(e.loaded/e.total*100)}%`}};xhr.onload=function(){status.textContent=`✅ ${f.name} uploaded`;setTimeout(()=>location.reload(),1000)};xhr.send(fd)}}
+</script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+/* OMEGA_SPECTRE_PLATFORM - Main Styles */
+:root {
+    --primary: #00ff00;
+    --secondary: #ffcc00;
+    --dark: #0a0a0a;
+    --dark2: #1a1a1a;
+    --text: #00ff00;
+    --text-muted: #888;
+    --border: #333;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--primary);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    font-size: 1.8em;
+    text-shadow: 0 0 20px rgba(0,255,0,0.3);
+}
+
+/* Links */
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+a:hover {
+    text-shadow: 0 0 20px rgba(0,255,0,0.5);
+}
+
+/* Cards */
+.card {
+    background: var(--dark2);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+}
+
+.card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 0 30px rgba(0,255,0,0.05);
+}
+
+/* Buttons */
+.btn {
+    padding: 12px 30px;
+    background: var(--primary);
+    color: var(--dark);
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn:hover {
+    background: var(--secondary);
+    transform: scale(1.02);
+}
+
+/* Inputs */
+input, select, textarea {
+    padding: 12px;
+    background: var(--dark);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1em;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 20px rgba(0,255,0,0.05);
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    background: var(--dark2);
+    color: var(--primary);
+}
+
+tr:hover {
+    background: var(--dark2);
+}
+
+/* Status */
+.status-active { color: var(--primary); }
+.status-inactive { color: #ff4444; }
+.status-sent { color: var(--secondary); }
+.status-executed { color: var(--primary); }
+
+/* Badge */
+.badge {
+    background: var(--primary);
+    color: var(--dark);
+    padding: 2px 12px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+/* Empty State */
+.empty {
+    color: var(--text-muted);
+    text-align: center;
+    padding: 30px;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.stat-card {
+    background: var(--dark2);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+.stat-card .num {
+    font-size: 2.2em;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.stat-card .label {
+    color: var(--text-muted);
+    font-size: 0.85em;
+}
+
+/* Upload Area */
+.upload-area {
+    border: 2px dashed var(--primary);
+    border-radius: 15px;
+    padding: 50px;
+    text-align: center;
+    background: var(--dark2);
+    transition: all 0.3s;
+}
+
+.upload-area:hover {
+    border-color: var(--secondary);
+    background: var(--dark);
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.status-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: var(--primary);
+    border-radius: 50%;
+    animation: pulse 1s infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header { flex-direction: column; gap: 10px; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .command-box { flex-direction: column; }
+    .info-grid { grid-template-columns: 1fr; }
+}

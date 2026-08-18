@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>🎯 Targets</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial;background:#0a0a0a;color:#00ff00;padding:20px}
+.container{max-width:1000px;margin:0 auto}
+.header{display:flex;justify-content:space-between;border-bottom:1px solid #00ff00;padding-bottom:10px}
+a{color:#00ff00;text-decoration:none}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{padding:10px;border:1px solid #333;text-align:left}
+th{background:#1a1a1a}
+.empty{color:#444;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header"><h1>🎯 Targets</h1><a href="/">← Back</a></div>
+<table><tr><th>ID</th><th>IP</th><th>Device</th><th>Action</th></tr>{% if targets %}{% for id,i in targets.items() %}<tr><td style="color:#00ff00">{{ id }}</td><td>{{ i.get('ip','Unknown') }}</td><td>{{ i.get('device','Unknown') }}</td><td><a href="/target/{{ id }}" style="color:#ffcc00;">View</a></td></tr>{% endfor %}{% else %}<tr><td colspan="4" class="empty">No targets</td></tr>{% endif %}</table>
+</div>
+</body>
+</html>
